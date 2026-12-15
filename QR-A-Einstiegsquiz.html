@@ -7,10 +7,10 @@
 <script>
 const questions=[["Welcher USB-Stick darf an den Anschluss im Auto?", ["Ein originalverpackter Werbe-Stick von einer Fachmesse", "Ein Stick eines Kollegen, den er gerade mit dem Virenscanner geprüft hat", "Ein dienstlich ausgegebener Stick, der für das Fahrzeug freigegeben ist", "Ein Stick, auf dem laut Aufkleber nur Musikdateien liegen"], 2], ["Welche Aussage über Ladekabel stimmt?", ["Ein Kabel, mit dem bisher nur geladen wurde, ist ein reines Ladekabel", "Am Aussehen erkennt man, ob ein Kabel Daten überträgt", "Auch ein unauffälliges Kabel kann manipuliert sein und Daten übertragen", "USB-C-Kabel übertragen beim Laden grundsätzlich keine Daten"], 2], ["Dein Auto bietet einen WLAN-Hotspot. Das Passwort steht ab Werk auf einem Aufkleber in der Tür. Was ist das größte Risiko?", ["Keins, das Netz ist ja verschlüsselt", "Wer das Passwort kennt, kann sich ins Fahrzeugnetz und zu verbundenen Geräten einwählen", "Der Hotspot entlädt über Nacht die Fahrzeugbatterie", "Das Datenvolumen des Fahrzeugs ist schnell aufgebraucht"], 1], ["Welche Bluetooth-Einstellung am Auto ist am riskantesten?", ["Bluetooth an, nur dein eigenes Handy gekoppelt", "Fahrzeug dauerhaft sichtbar und koppelbereit ohne Bestätigung", "Freisprechen ohne Synchronisierung der Kontakte", "Musik-Streaming über Bluetooth während der Fahrt"], 1], ["Welche Aussage über echte Over-the-Air-Updates deines Fahrzeugs stimmt?", ["Sie werden per SMS mit Link angekündigt", "Man erkennt sie an einer https-Adresse", "Sie laufen über das Fahrzeugsystem selbst und verlangen keine Zugangsdaten über einen Link", "Sie müssen sofort bestätigt werden, auch während der Fahrt"], 2], ["Eine Fahrtenbuch-App fragt nach „Standort: immer“ statt „nur bei Nutzung“. Warum ist das kritisch?", ["Gar nicht, ein Fahrtenbuch muss jede Fahrt automatisch erfassen", "Weil die App dann mehr Akku verbraucht", "Weil so ein Bewegungsprofil auch außerhalb der Dienstfahrten entstehen kann", "Weil der Standort dann ungenauer wird"], 2], ["Welche Aussage zur OBD-Buchse ist falsch?", ["Sie ist in Pkw seit vielen Jahren gesetzlich vorgeschrieben", "Je nach Fahrzeug lassen sich über sie Steuergeräte ansprechen", "Sie arbeitet nur bei laufendem Motor, ein Gerät im geparkten Auto ist daher ungefährlich", "Ein OBD-Dongle kann Daten per Bluetooth oder Mobilfunk weitersenden"], 2]];
 const levelDescriptions={
-  Noob: 'Du hast erste Grundkenntnisse zur IT-Sicherheit im Fahrzeug gezeigt. Entdecke die wichtigsten Risiken und lerne, wie du dich schützen kannst.',
-  Casual: 'Du kennst bereits einige Sicherheitsrisiken im Fahrzeug. Vertiefe dein Wissen und entdecke weitere Schutzmaßnahmen.',
-  Pro: 'Du hast bereits gute Kenntnisse über die abgefragten Themen der Automotive IT-Sicherheit gezeigt. Erweitere dein Wissen über komplexere Cyberrisiken.',
-  Geek: 'Du hast alle Fragen richtig beantwortet und zeigst sehr gute Kenntnisse über die abgefragten Themen der Automotive IT-Sicherheit. Entdecke weitere technische Herausforderungen.'
+  Noob: 'Du hast im Quiz noch keine Vorkenntnisse zur IT-Sicherheit im Auto gezeigt. Mit den QR-Codes am Auto lernst du die wichtigsten Risiken kennen und erfährst, wie du dich schützen kannst.',
+  Casual: 'Du hast erste Grundkenntnisse und kennst einzelne Risiken, zum Beispiel bei USB-Sticks oder Bluetooth.',
+  Pro: 'Dein Wissen geht über die Grundlagen hinaus. Die meisten Sicherheitsrisiken im Auto erkennst du selbstständig.',
+  Geek: 'Du kennst dich mit allen abgefragten Risiken aus und erkennst auch technische Gefahren, etwa an der OBD-Buchse.'
 };
 const el=id=>document.getElementById(id);
 let index=0,score=0;
@@ -41,9 +41,7 @@ el('answers').onsubmit=event=>{
  el('scorebar').value=score;el('points').textContent=score+' von '+questions.length+' Punkten';
  const level=score<=2?'Noob':score<=4?'Casual':score<=6?'Pro':'Geek';
  el('level').textContent='Deine Einstufung: '+level;
- el('levelDescription').textContent=score===0
-  ? 'Du hast bisher noch keine Kenntnisse zu Automotive IT gezeigt. Mit den QR-Codes am Auto lernst du Schritt für Schritt die wichtigsten Risiken und Schutzmaßnahmen kennen.'
-  : levelDescriptions[level];
+ el('levelDescription').textContent=levelDescriptions[level];
  el('resultTitle').focus();
 };
 </script></html>
